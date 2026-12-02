@@ -1,0 +1,57 @@
+<div class="d-flex flex-column gap-2">
+  <h4>Create Example</h4>
+  <h5>Insert User</h5>
+
+  <form [formGroup]="form" class="d-flex flex-column"> 
+    <mat-form-field>
+      <mat-label>Username</mat-label>
+      <input matInput type="text" formControlName="username">
+      <mat-error>Username is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Firstname</mat-label>
+      <input matInput type="text" formControlName="firstname">
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Lastname</mat-label>
+      <input matInput type="text" formControlName="lastname">
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Email</mat-label>
+      <input matInput type="text" formControlName="email">
+      <mat-error>Email is missing or invalid</mat-error>
+    </mat-form-field>
+
+    <div class="d-flex flex-column" formGroupName="address">
+      <mat-form-field>
+        <mat-label>Area</mat-label>
+        <input matInput type="text" formControlName="area">
+      </mat-form-field>
+
+       <mat-form-field>
+        <mat-label>Street</mat-label>
+        <input matInput type="text" formControlName="street">
+      </mat-form-field>
+    </div>    
+
+    <div formArrayName="phone">
+      @for(p of phone.controls; let i=$index; track i){
+        <div [formGroupName]="i" class="d-flex gap-3 align-items-center">      
+          <mat-form-field>
+            <mat-label>Number</mat-label>
+            <input matInput type="text" formControlName="number">
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Type</mat-label>
+            <input matInput type="text" formControlName="type">
+          </mat-form-field>
+        </div>
+      }
+    </div>
+
+  </form>
+</div>
