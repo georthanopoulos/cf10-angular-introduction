@@ -32,6 +32,10 @@ import { UserService } from '../../shared/services/user.service';
 export class Step15CreateUser {
   userService = inject(UserService);
 
+  registrationStatus: {success: boolean, message: string} = {
+    success: true,
+    message: "Not attempted yes."
+  }
 
   form = new FormGroup({
     username: new FormControl('', Validators.required),
@@ -93,9 +97,11 @@ export class Step15CreateUser {
         next: (response) => {
           this.form.reset()
           console.log(response)
+          this.registrationStatus = {success:true, message: "User registered"}
         },
         error: (error) =>{
-          console.log("Error in create", error)
+          console.log("Error in create", error);
+          this.registrationStatus = {success: false, message: error.message}
         }
       })
   }
