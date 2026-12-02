@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { 
   FormArray, 
   FormControl, 
@@ -11,6 +11,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { ThisReceiver } from '@angular/compiler';
+import { IUser } from '../../shared/interfaces/user.interface';
+import { UserService } from '../../shared/services/user.service';
 
 @Component({
   imports: [
@@ -26,6 +29,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
   templateUrl: './step15-create-user.html',
 })
 export class Step15CreateUser {
+  userService = inject(UserService);
+
 
   form = new FormGroup({
     username: new FormControl('', Validators.required),
@@ -39,7 +44,7 @@ export class Step15CreateUser {
       street: new FormControl('') 
     }),
     phone: new FormArray([
-      new FormControl({
+      new FormGroup({
         number: new FormControl(''),
         type: new FormControl('')
       })
@@ -47,4 +52,33 @@ export class Step15CreateUser {
   })
   
   phone = this.form.get('phone') as FormArray
+
+  addPhone(){
+    this.phone.push(
+      new FormGroup({
+        number: new FormControl(),
+        type: new FormControl()
+      })
+    )
+  }
+
+  removePhone(index:number){
+    this.phone.removeAt(index);
+  }
+
+  submit(){
+    console.log(this.form.value);
+
+    const user = this.form.value as IUser
+    this.userService.registerUser(user)
+      .subscribe({
+        next: (response) => {
+          this.form.reset()
+          console.log(response)
+        },
+        error: (error) =>{
+          console.log("Error in create", error)
+        }
+      })
+  }
 }

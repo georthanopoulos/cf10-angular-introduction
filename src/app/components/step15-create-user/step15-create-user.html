@@ -47,11 +47,62 @@
 
           <mat-form-field>
             <mat-label>Type</mat-label>
-            <input matInput type="text" formControlName="type">
+            <mat-select formControlName="type">
+              <mat-option value="mobile">Mobile</mat-option>
+              <mat-option value="work">Work</mat-option>
+              <mat-option value="home">Home</mat-option>
+            </mat-select>
           </mat-form-field>
+
+          @if(phone.controls.length>1 && i!==0) {
+            <mat-icon
+              role="button"
+              class="cursor-pointer"
+              (click)="removePhone(i)"
+            >
+              delete
+            </mat-icon>
+          }
+
+          @if(phone.controls[i].valid){
+            <mat-icon 
+              role="button"
+              class="cursor-pointer"
+              (click)="addPhone()"
+            >
+              add
+            </mat-icon>
+          }
         </div>
       }
     </div>
 
+    <mat-form-field>
+      <mat-label>Password</mat-label>
+      <input type="password" matInput formControlName="password">
+      <mat-error>Password is missing or invalid</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Conirm Password</mat-label>
+      <input type="password" matInput formControlName="confirmPassword">
+      <mat-error>Confirm Password is missing or invalid</mat-error>
+    </mat-form-field>
+
   </form>
+
+  <div>
+    <button 
+      mat-raised-button
+      color-primary
+      (click)="submit()"
+      /* [disabled] = "form.invalid" */
+    >
+      Submit
+    </button>
+
+    <button mat-raised-button color="warn" (click)="form.reset()">
+      Reset
+    </button>
+  </div>
 </div>
